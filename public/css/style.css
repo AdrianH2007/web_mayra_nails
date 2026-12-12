@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold-primary: #d4af37;
+  --gold-dark: #b58e22;
+  --rose-bg: #fff5f8;
+  --rose-accent: #e87a9f;
+  --rose-soft: #fce4ec;
+  --dark-luxury: #141414;
+  --glass-bg: rgba(255, 245, 248, 0.72);
+  --glass-border: rgba(212, 175, 55, 0.25);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--rose-bg);
+  color: #2b2326;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.4s ease;
+}
+
+/* Fuente manuscrita global para el nombre del negocio */
+.brand-script {
+  font-family: 'Great Vibes', cursive;
+  letter-spacing: 1px;
+  font-weight: 400;
+}
+
+/* =========================================================
+   NAVBAR ESTILO iOS (Se encoge y difumina al hacer scroll)
+   ========================================================= */
+.ios-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1040;
+  padding: 20px 0;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  transition: all 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.ios-navbar.scrolled {
+  padding: 8px 0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.ios-logo-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-primary);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+  transition: all 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+  background-color: #000;
+}
+
+.ios-navbar.scrolled .ios-logo-circle {
+  width: 42px;
+  height: 42px;
+}
+
+.ios-brand-title {
+  font-size: 2.7rem;
+  line-height: 1;
+  color: #1f171a;
+  margin: 0;
+  transition: all 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+  user-select: none;
+}
+
+.ios-navbar.scrolled .ios-brand-title {
+  font-size: 1.85rem;
+}
+
+.page-offset {
+  padding-top: 120px;
+}
+
+/* =========================================================
+   TARJETAS DE DISEÑOS DE UÑAS Y ANIMACIONES
+   ========================================================= */
+.nail-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 122, 159, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.nail-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 18px 35px rgba(232, 122, 159, 0.22);
+  border-color: var(--gold-primary);
+}
+
+/* Contenedor que rellena con blanco si la imagen es muy delgada */
+.nail-img-wrapper {
+  width: 100%;
+  height: 250px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid #f4ebee;
+}
+
+.nail-img-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+
+.nail-card:hover .nail-img-wrapper img {
+  transform: scale(1.07);
+}
+
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 5px 11px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+}
+
+.price-original {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  text-decoration: line-through;
+  display: block;
+  line-height: 1.1;
+}
+
+.price-discount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #e11d48;
+}
+
+.price-normal {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f171a;
+}
+
+/* Botones de lujo */
+.btn-nails-primary {
+  background: linear-gradient(135deg, #d4af37, #b58e22);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 12px 28px;
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-nails-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(212, 175, 55, 0.45);
+  color: #fff;
+}
+
+.btn-nails-outline {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--gold-primary);
+  color: #1f171a;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 11px 26px;
+  transition: all 0.3s ease;
+}
+
+.btn-nails-outline:hover {
+  background: var(--gold-primary);
+  color: #fff;
+}
+
+/* =========================================================
+   TEMAS ESCALABLES DE CATÁLOGO (ROSADO & NAVIDEÑO)
+   ========================================================= */
+body.theme-rosado {
+  background: radial-gradient(circle at top right, #ffe4ee 0%, #fff5f8 45%, #fdf2f8 100%);
+}
+
+body.theme-navidad {
+  background: linear-gradient(180deg, #0f291e 0%, #163a2b 45%, #1d4634 100%);
+  color: #f8fafc;
+}
+
+body.theme-navidad .ios-navbar {
+  background: rgba(15, 41, 30, 0.72);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+body.theme-navidad .ios-brand-title {
+  color: #fce7f3;
+}
+
+body.theme-navidad .nail-card {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1f171a;
+}
+
+/* Árbol navideño al costado */
+.christmas-tree-decor {
+  position: fixed;
+  bottom: 0;
+  right: 12px;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 7.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
+  animation: treeGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes treeGlow {
+  from { filter: drop-shadow(0 6px 14px rgba(212, 175, 55, 0.35)); }
+  to { filter: drop-shadow(0 10px 26px rgba(250, 204, 21, 0.75)); }
+}
+
+/* Nieve cayendo */
+.snowflake {
+  position: fixed;
+  top: -10%;
+  color: #ffffff;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1030;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(112vh) rotate(360deg); opacity: 0.25; }
+}
+
+/* Modal con difuminado iOS */
+.modal-backdrop.show {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(20, 15, 18, 0.55);
+}
+ /* formato para telefonos con pantalla pequeña*/
+@media (max-width: 576px) {
+  .ios-logo-circle {
+    width: 46px;
+    height: 46px;
+  }
+  .ios-navbar.scrolled .ios-logo-circle {
+    width: 36px;
+    height: 36px;
+  }
+  .ios-brand-title {
+    font-size: 2.1rem;
+    padding-left: 36px;
+  }
+  .ios-navbar.scrolled .ios-brand-title {
+    font-size: 1.55rem;
+  }
+  .nail-img-wrapper {
+    height: 185px;
+  }
+  .christmas-tree-decor {
+    font-size: 4.5rem;
+    right: 6px;
+  }
+}
