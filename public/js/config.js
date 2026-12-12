@@ -21,19 +21,22 @@ const db = firebase.firestore();
 // SUBIDA DE IMÁGENES A CLOUDINARY
 // ==========================================
 async function subirImagenCloudinary(file) {
+  const uniqueId = `nail_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
   const formData = new FormData();
   formData.append("file", file);
-  formData.append("upload_preset", CLOUDINARY_CONFIG.uploadPreset);
+  formData.append("upload_preset", CLOUDINARY_CONFIG.uploadPreset.trim());
   formData.append("folder", "mayra-nails");
+  formData.append("public_id", uniqueId);
 
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`, {
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName.trim()}/image/upload`, {
     method: "POST",
     body: formData
   });
 
-  if (!res.ok) {
-    throw new Error("Error al subir la imagen a Cloudinary. Verifica tu cloudName y uploadPreset.");
-  }
   const data = await res.json();
+  if (!res.ok || !data.secure_url) {
+    throw new Error(data.error?.message || "Cloudinary no devolvió una URL válida.");
+  }
+
   return data.secure_url;
 }

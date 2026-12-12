@@ -21,7 +21,7 @@
         <a href="../catalogo.html" target="_blank" class="btn btn-outline-secondary btn-sm rounded-pill">
           <i class="bi bi-eye me-1"></i>Ver Catálogo
         </a>
-        <button onclick="logoutAdmin()" class="btn btn-danger btn-sm rounded-pill">
+        <button type="button" onclick="logoutAdmin()" class="btn btn-danger btn-sm rounded-pill">
           <i class="bi bi-box-arrow-right me-1"></i>Salir
         </button>
       </div>
@@ -61,7 +61,7 @@
             <div class="d-flex flex-wrap gap-2">
               <input type="text" id="buscador-modelos" class="form-control form-control-sm rounded-pill"
                      style="width: 240px;" placeholder="Buscar modelo o categoría..." oninput="renderTablaProductos()">
-              <button class="btn btn-nails-primary btn-sm" onclick="abrirModalProducto()">
+              <button type="button" class="btn btn-nails-primary btn-sm" onclick="abrirModalProducto()">
                 <i class="bi bi-plus-lg me-1"></i>Nuevo Modelo
               </button>
             </div>
@@ -91,7 +91,7 @@
         <div class="card border-0 shadow-sm rounded-4 p-4">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="fw-bold mb-0">Categorías del Catálogo</h5>
-            <button class="btn btn-nails-primary btn-sm" onclick="abrirModalCategoria()">
+            <button type="button" class="btn btn-nails-primary btn-sm" onclick="abrirModalCategoria()">
               <i class="bi bi-plus-lg me-1"></i>Nueva Categoría
             </button>
           </div>
@@ -116,7 +116,7 @@
         <div class="card border-0 shadow-sm rounded-4 p-4">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="fw-bold mb-0">Cuentas de Administrador</h5>
-            <button class="btn btn-nails-primary btn-sm" onclick="abrirModalAdmin()">
+            <button type="button" class="btn btn-nails-primary btn-sm" onclick="abrirModalAdmin()">
               <i class="bi bi-person-plus me-1"></i>Nuevo Admin
             </button>
           </div>
@@ -138,7 +138,7 @@
   </div>
 
   <!-- MODAL MODELO DE UÑA -->
-  <div class="modal fade" id="modalProducto" tabindex="-1">
+  <div class="modal fade" id="modalProducto" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4 border-0 shadow">
         <div class="modal-header">
@@ -168,9 +168,14 @@
             </div>
             <div class="mb-3">
               <label class="form-label fw-semibold">Imagen del diseño *</label>
-              <input type="file" id="prod-imagen-file" class="form-control" accept="image/*">
+              <div class="mb-2 text-center bg-light border rounded-3 p-2">
+                <img id="prod-imagen-preview" src="../img/logo-mg.png" alt="Vista previa"
+                     style="max-height: 140px; max-width: 100%; object-fit: contain;">
+              </div>
+              <input type="file" id="prod-imagen-file" class="form-control" accept="image/*"
+                     onchange="previsualizarImagenProducto(this)">
               <input type="hidden" id="prod-imagen-url">
-              <small class="text-muted">Se sube automáticamente a Cloudinary.</small>
+              <small class="text-muted">Al elegir una foto nueva se actualizará arriba al instante.</small>
             </div>
             <div class="mb-3">
               <label class="form-label fw-semibold">Descripción (Opcional)</label>
@@ -190,7 +195,7 @@
   </div>
 
   <!-- MODAL CATEGORÍA -->
-  <div class="modal fade" id="modalCategoria" tabindex="-1">
+  <div class="modal fade" id="modalCategoria" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4 border-0 shadow">
         <div class="modal-header">
@@ -216,7 +221,7 @@
   </div>
 
   <!-- MODAL CUENTA ADMIN -->
-  <div class="modal fade" id="modalAdmin" tabindex="-1">
+  <div class="modal fade" id="modalAdmin" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content rounded-4 border-0 shadow">
         <div class="modal-header">
@@ -270,6 +275,19 @@
       await cargarSelectorTemas();
     }
 
+    // --- VISTA PREVIA AL ELEGIR ARCHIVO ---
+    function previsualizarImagenProducto(input) {
+      const preview = document.getElementById("prod-imagen-preview");
+      if (!preview) return;
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          preview.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
     // --- 1. PRODUCTOS ---
     function renderTablaProductos() {
       const q = document.getElementById("buscador-modelos").value.trim().toLowerCase();
@@ -294,33 +312,44 @@
           <td>${p.precioDescuento ? `<span class="badge bg-danger">$${Number(p.precioDescuento).toFixed(2)}</span>` : '—'}</td>
           <td class="text-center">${p.recomendado ? '⭐ Sí' : 'No'}</td>
           <td class="text-center">
-            <button class="btn btn-outline-primary btn-sm" onclick="abrirModalProducto('${p.id}')"><i class="bi bi-pencil"></i></button>
-            <button class="btn btn-outline-danger btn-sm" onclick="eliminarProducto('${p.id}')"><i class="bi bi-trash"></i></button>
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="abrirModalProducto('${p.id}')"><i class="bi bi-pencil"></i></button>
+            <button type="button" class="btn btn-outline-danger btn-sm" onclick="eliminarProducto('${p.id}')"><i class="bi bi-trash"></i></button>
           </td>
         </tr>`).join("");
     }
 
     function abrirModalProducto(id = null) {
-      document.getElementById("prod-categoria").innerHTML = cacheCategorias.map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+      const selectCat = document.getElementById("prod-categoria");
+      if (selectCat) {
+        selectCat.innerHTML = cacheCategorias.map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+      }
+
       document.getElementById("formProducto").reset();
       document.getElementById("prod-id").value = "";
       document.getElementById("prod-imagen-url").value = "";
 
+      const preview = document.getElementById("prod-imagen-preview");
+      if (preview) preview.src = "../img/logo-mg.png";
+
       if (id) {
         const p = cacheProductos.find(x => x.id === id);
+        if (!p) return;
         document.getElementById("modalProductoTitulo").textContent = "Editar Modelo";
         document.getElementById("prod-id").value = p.id;
-        document.getElementById("prod-nombre").value = p.nombre;
-        document.getElementById("prod-precio").value = p.precio;
+        document.getElementById("prod-nombre").value = p.nombre || "";
+        document.getElementById("prod-precio").value = p.precio || "";
         document.getElementById("prod-descuento").value = p.precioDescuento || "";
-        document.getElementById("prod-categoria").value = p.categoriaId;
-        document.getElementById("prod-imagen-url").value = p.imagen;
+        if (selectCat && p.categoriaId) selectCat.value = p.categoriaId;
+        document.getElementById("prod-imagen-url").value = p.imagen || "";
+        if (preview && p.imagen) preview.src = p.imagen;
         document.getElementById("prod-descripcion").value = p.descripcion || "";
         document.getElementById("prod-recomendado").checked = !!p.recomendado;
       } else {
         document.getElementById("modalProductoTitulo").textContent = "Nuevo Modelo de Uña";
       }
-      new bootstrap.Modal(document.getElementById("modalProducto")).show();
+
+      const modalEl = document.getElementById("modalProducto");
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
 
     document.getElementById("formProducto").addEventListener("submit", async (e) => {
@@ -339,8 +368,12 @@
       btn.textContent = "Subiendo y guardando...";
 
       try {
-        if (fileInput.files && fileInput.files[0]) {
+        if (fileInput.files && fileInput.files.length > 0) {
           imgUrl = await subirImagenCloudinary(fileInput.files[0]);
+        }
+
+        if (!imgUrl) {
+          throw new Error("No se obtuvo la URL de la imagen.");
         }
 
         const catId = document.getElementById("prod-categoria").value;
@@ -354,19 +387,28 @@
           categoriaNombre: catObj ? catObj.nombre : "General",
           imagen: imgUrl,
           descripcion: document.getElementById("prod-descripcion").value.trim(),
-          recomendado: document.getElementById("prod-recomendado").checked,
-          creadoEn: Date.now()
+          recomendado: document.getElementById("prod-recomendado").checked
         };
 
+        console.log("Guardando en Firestore ID:", id, "Data:", data);
+
         if (id) {
-          await db.collection("productos").doc(id).update(data);
+          await db.collection("productos").doc(id).set(data, { merge: true });
+          const idx = cacheProductos.findIndex(item => item.id === id);
+          if (idx !== -1) {
+            cacheProductos[idx] = { ...cacheProductos[idx], ...data };
+          }
         } else {
-          await db.collection("productos").add(data);
+          data.creadoEn = Date.now();
+          const docRef = await db.collection("productos").add(data);
+          cacheProductos.unshift({ id: docRef.id, ...data });
         }
 
-        bootstrap.Modal.getInstance(document.getElementById("modalProducto")).hide();
+        renderTablaProductos();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("modalProducto")).hide();
         await recargarTodo();
       } catch (err) {
+        console.error("Error completo:", err);
         alert("Error al guardar: " + err.message);
       } finally {
         btn.disabled = false;
@@ -392,8 +434,8 @@
                 <small class="text-muted">${count} diseño(s)</small>
               </div>
               <div>
-                <button class="btn btn-outline-primary btn-sm" onclick="abrirModalCategoria('${c.id}')"><i class="bi bi-pencil"></i></button>
-                <button class="btn btn-outline-danger btn-sm" onclick="eliminarCategoria('${c.id}')"><i class="bi bi-trash"></i></button>
+                <button type="button" class="btn btn-outline-primary btn-sm" onclick="abrirModalCategoria('${c.id}')"><i class="bi bi-pencil"></i></button>
+                <button type="button" class="btn btn-outline-danger btn-sm" onclick="eliminarCategoria('${c.id}')"><i class="bi bi-trash"></i></button>
               </div>
             </div>
           </div>`;
@@ -415,7 +457,7 @@
               <label class="form-check-label small" for="chk-${p.id}">${p.nombre}</label>
             </div>`).join("");
 
-      new bootstrap.Modal(document.getElementById("modalCategoria")).show();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("modalCategoria")).show();
     }
 
     document.getElementById("formCategoria").addEventListener("submit", async (e) => {
@@ -443,7 +485,7 @@
           });
         }
 
-        bootstrap.Modal.getInstance(document.getElementById("modalCategoria")).hide();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("modalCategoria")).hide();
         await recargarTodo();
       } finally {
         btn.disabled = false;
@@ -483,7 +525,7 @@
             <td>${a.esPrincipal ? 'Administrador Principal' : 'Administrador'}</td>
             <td class="text-center">
               ${puedeEditar
-                ? `<button class="btn btn-outline-primary btn-sm" onclick="abrirModalAdmin('${a.id}')"><i class="bi bi-pencil"></i></button>`
+                ? `<button type="button" class="btn btn-outline-primary btn-sm" onclick="abrirModalAdmin('${a.id}')"><i class="bi bi-pencil"></i></button>`
                 : '—'}
             </td>
           </tr>`;
@@ -502,7 +544,7 @@
         document.getElementById("adm-user").value = "";
         document.getElementById("adm-pass").value = "";
       }
-      new bootstrap.Modal(document.getElementById("modalAdmin")).show();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById("modalAdmin")).show();
     }
 
     document.getElementById("formAdminCuenta").addEventListener("submit", async (e) => {
@@ -524,7 +566,7 @@
           await db.collection("admins").add({ username, password, esPrincipal: false });
         }
 
-        bootstrap.Modal.getInstance(document.getElementById("modalAdmin")).hide();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("modalAdmin")).hide();
         await recargarTodo();
       } finally {
         btn.disabled = false;
