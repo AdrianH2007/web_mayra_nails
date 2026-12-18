@@ -123,14 +123,12 @@
           </div>
         </div>
 
-        <div class="col-lg-5 text-center">
-          <div class="p-4 rounded-5 shadow-lg mx-auto"
-               style="max-width: 360px; background: rgba(255,255,255,0.72); backdrop-filter: blur(8px); border: 1px solid rgba(212,175,55,0.35);">
-            <img src="img/logo-mg.png" alt="Mayra Nails Emblema" class="img-fluid rounded-circle shadow mb-3"
-                 style="width: 220px; height: 220px; object-fit: cover; border: 3px solid #d4af37;">
-            <h4 class="brand-script fs-2 mb-0">Mayra Nails</h4>
-            <small class="text-muted">Calidad • Estilo • Detalle</small>
-          </div>
+      <div class="col-lg-5 text-center">
+        <div class="p-4 rounded-5 mx-auto glass-card-inicio" style="max-width: 360px;">
+          <img src="img/logo-mg.png" alt="Mayra Nails Emblema" class="img-fluid rounded-circle shadow mb-3"
+              style="width: 220px; height: 220px; object-fit: cover; border: 3px solid rgba(255,255,255,0.85);">
+          <h4 class="brand-script fs-2 mb-0">Mayra Nails</h4>
+          <small class="text-muted">Calidad • Estilo • Detalle</small>
         </div>
       </div>
     </section>
@@ -155,29 +153,25 @@
     </section>
   </main>
 
-  <!-- Modal Vista Previa Optimizado -->
-  <div class="modal fade" id="modalDetalleUna" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content modal-glass-fast border-0 rounded-4 overflow-hidden shadow-lg">
-        <div class="modal-header border-0 pb-0">
+ <!-- Modal Vista Previa Adaptable (Sin Blur / Sin Contorno Blanco) -->
+  <div class="modal" id="modalDetalleUna" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-adaptable-dialog">
+      <div class="modal-content modal-adaptable-content">
+        <div class="modal-header border-0 py-2 px-3">
           <span id="modal-cat-badge" class="badge rounded-pill bg-light text-dark border"></span>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <div class="modal-body p-4">
-          <div class="row g-4 align-items-center">
-            <div class="col-md-6">
-              <div class="bg-white rounded-4 border d-flex align-items-center justify-content-center p-2"
-                   style="height: 340px;">
-                <img id="modal-img" src="" alt="Diseño" class="img-fluid rounded-3"
-                     style="max-height: 100%; max-width: 100%; object-fit: contain;">
-              </div>
+        <div class="modal-body modal-adaptable-body p-3 pt-1">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-auto text-center">
+              <img id="modal-img" src="" alt="Diseño" class="modal-img-clean">
             </div>
-            <div class="col-md-6">
-              <h3 id="modal-titulo" class="fw-bold mb-2"></h3>
-              <div id="modal-precio-box" class="mb-3"></div>
-              <p id="modal-descripcion" class="text-secondary mb-4"></p>
-              <a href="catalogo.html" class="btn btn-nails-primary w-100">
-                Explorar más diseños en el Catálogo
+            <div class="col-12 col-md">
+              <h3 id="modal-titulo" class="fw-bold mb-1"></h3>
+              <div id="modal-precio-box" class="mb-2"></div>
+              <p id="modal-descripcion" class="text-secondary mb-3"></p>
+              <a href="catalogo.html" class="btn btn-nails-primary btn-sm w-100">
+                Ver más en el Catálogo
               </a>
             </div>
           </div>
