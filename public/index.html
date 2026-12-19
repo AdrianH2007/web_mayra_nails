@@ -237,18 +237,22 @@
 
     function toggleContactPopover(e) {
       e.stopPropagation();
-      document.getElementById("contactFloatingBox").classList.toggle("open");
+      const box = document.getElementById("contactFloatingBox");
+      const btn = document.getElementById("btnContactame");
+      const estaAbierto = box.classList.toggle("open");
+      btn.classList.toggle("active", estaAbierto);
     }
 
-    // Cerrar ventanita flotante al tocar fuera de ella
+    // Cerrar ventanita flotante y quitar estado activo al tocar fuera
     document.addEventListener("click", (e) => {
       const wrapper = document.getElementById("contactPopoverWrapper");
       const box = document.getElementById("contactFloatingBox");
+      const btn = document.getElementById("btnContactame");
       if (wrapper && box && !wrapper.contains(e.target)) {
         box.classList.remove("open");
+        if (btn) btn.classList.remove("active");
       }
     });
-
     renderRedesContacto();
 
     // ========================================================

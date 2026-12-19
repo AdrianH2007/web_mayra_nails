@@ -385,3 +385,202 @@ body.theme-navidad .nail-card {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(212, 175, 55, 0.45) !important;
 }
+
+/*ESTADO ACTIVO / SELECCIONADO (Catálogo y botón Contáctame)
+  Estilo cristal más transparente como el botón "Todas"*/
+#filtros-categorias .btn-nails-primary,
+#btnContactame.active {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  color: #111111 !important;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.12) !important;
+  transform: translateZ(0);
+}
+
+/* Mantiene el color legible si el botón seleccionado está sobre fondo oscuro navideño */
+body.theme-navidad #filtros-categorias .btn-nails-primary {
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   MODO OSCURO AUTOMÁTICO (Detecta el sistema del PC o móvil)
+   ========================================================= */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #f3f4f6;
+  }
+
+  body.theme-rosado {
+    background-color: #5c3147;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23f9a8d4' fill-opacity='0.16'%3E%3Cg transform='translate(20, 14)'%3E%3Crect x='11' y='0' width='8' height='14' rx='2'/%3E%3Cpath d='M5 17C5 15.3 6.3 14 8 14H22C23.7 14 25 15.3 25 17V33C25 36.3 22.3 39 19 39H11C7.7 39 5 36.3 5 33V17Z'/%3E%3C/g%3E%3Cg transform='translate(80, 74)'%3E%3Crect x='11' y='0' width='8' height='14' rx='2'/%3E%3Cpath d='M5 17C5 15.3 6.3 14 8 14H22C23.7 14 25 15.3 25 17V33C25 36.3 22.3 39 19 39H11C7.7 39 5 36.3 5 33V17Z'/%3E%3C/g%3E%3Ccircle cx='90' cy='30' r='2.5'/%3E%3Ccircle cx='30' cy='90' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  main h2.brand-script,
+  main h3.brand-script,
+  main h4.brand-script {
+    color: #f9fafb !important;
+  }
+
+  main .text-muted,
+  main .text-secondary,
+  main .lead {
+    color: #e2d9df !important;
+  }
+
+  main .badge {
+    background: rgba(212, 175, 55, 0.2) !important;
+    color: #f3d26b !important;
+    border-color: rgba(212, 175, 55, 0.5) !important;
+  }
+
+  .contact-floating-box {
+    background: rgba(28, 28, 33, 0.96) !important;
+    border-color: rgba(212, 175, 55, 0.45) !important;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .contact-floating-box small {
+    color: #e2d9df !important;
+  }
+
+  #btnContactame.active {
+    color: #f9fafb !important;
+  }
+
+  /* Barra superior en cristal oscuro */
+  .ios-navbar,
+  .ios-navbar.scrolled {
+    background: rgba(18, 18, 22, 0.72);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+  .ios-brand-title {
+    color: #f9fafb !important;
+  }
+
+  /* Botones y tarjeta del inicio en cristal oscuro */
+  .btn-nails-primary,
+  .btn-nails-outline,
+  .glass-card-inicio {
+    background: rgba(30, 30, 36, 0.65);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #f9fafb;
+  }
+
+  /* Tarjetas de uñas */
+  .nail-card,
+  body.theme-navidad .nail-card {
+    background: #1c1c21;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f3f4f6;
+  }
+  .nail-img-wrapper {
+    background-color: #141418;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .price-normal {
+    color: #f9fafb;
+  }
+
+  /* Modal */
+  .modal-adaptable-content {
+    background: #1c1c21;
+    color: #f3f4f6;
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  .modal-adaptable-content .text-secondary,
+  .nail-card .text-muted {
+    color: #b5b5c0 !important;
+  }
+  .modal-adaptable-content .btn-close {
+    filter: invert(1); /* Para que la X sea blanca */
+  }
+
+    /* =========================================================
+     LOGIN Y PANEL ADMIN EN MODO OSCURO AUTOMÁTICO
+     ========================================================= */
+  /* Fondo general si login/admin no usan .theme-rosado */
+  body.bg-light,
+  .login-body,
+  .admin-body {
+    background-color: #141418 !important;
+    color: #f3f4f6 !important;
+  }
+
+  /* Tarjetas, contenedores y barras blancas */
+  .card,
+  .bg-white,
+  .navbar,
+  .list-group-item {
+    background-color: #1c1c21 !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .card-header,
+  .card-footer,
+  .bg-light {
+    background-color: #24242b !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* Campos de formulario (inputs, textarea, select) */
+  .form-control,
+  .form-select,
+  .input-group-text {
+    background-color: #2a2a33 !important;
+    color: #f9fafb !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+  }
+
+  .form-control::placeholder {
+    color: #9ca3af !important;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    background-color: #30303b !important;
+    color: #ffffff !important;
+    border-color: var(--gold-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25) !important;
+  }
+
+  /* Tablas del panel admin */
+  .table {
+    color: #f3f4f6 !important;
+    --bs-table-bg: #1c1c21;
+    --bs-table-color: #f3f4f6;
+    --bs-table-border-color: rgba(255, 255, 255, 0.1);
+    --bs-table-hover-bg: #26262e;
+    --bs-table-hover-color: #ffffff;
+  }
+
+  /* Modales de edición/creación en admin */
+  .modal-content {
+    background-color: #1c1c21 !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(212, 175, 55, 0.35) !important;
+  }
+
+  .modal-header,
+  .modal-footer {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .btn-close {
+    filter: invert(1);
+  }
+
+  /* Textos secundarios y etiquetas */
+  .text-dark {
+    color: #f3f4f6 !important;
+  }
+
+  .form-label,
+  .text-muted {
+    color: #b5b5c0 !important;
+  }
+
+}

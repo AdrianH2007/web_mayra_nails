@@ -28,6 +28,7 @@
     }
   </style>
 </head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <body class="theme-rosado">
 
   <header id="iosNavbar" class="ios-navbar">
@@ -47,6 +48,13 @@
       </div>
 
       <div id="filtros-categorias" class="d-flex flex-wrap justify-content-center gap-2 mb-4"></div>
+
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-4">
+        <div id="filtros-categorias" class="d-flex flex-wrap justify-content-center gap-2"></div>
+        <button type="button" id="btnDescargarPDF" class="btn btn-nails-outline btn-sm" onclick="descargarCatalogoPDF()">
+          <i class="bi bi-file-earmark-pdf-fill me-1"></i>Descargar Catálogo
+        </button>
+      </div>
 
       <div id="grid-catalogo" class="row g-4">
         <div class="col-12 text-center py-5 opacity-75">
@@ -178,6 +186,82 @@
 
       bootstrap.Modal.getOrCreateInstance(document.getElementById("modalDetalleCatalogo")).show();
     }
+
+    async function descargarCatalogoPDF() {
+  const btn = document.getElementById("btnDescargarPDF");
+  const grid = document.getElementById("grid-catalogo");
+
+  if (!grid || cacheProductos.length === 0) {
+    alert("No hay diseños cargados para descargar.");
+    return;
+  }
+
+  // Feedback visual mientras genera el PDF
+  const textoOriginal = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span>Generando PDF...`;
+
+  try {
+    // Creamos una vista limpia temporal para que el PDF salga bien cuadrado en hoja A4
+    const contenedorPDF = document.createElement("div");
+    contenedorPDF.style.padding = "20px";
+    contenedorPDF.style.background = "#ffffff";
+    contenedorPDF.style.color = "#1f171a";
+    contenedorPDF.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+
+    const tituloCat = categoriaSeleccionada === "TODAS"
+      ? "Todos los diseños"
+      : (cacheCategorias.find(c => c.id === categoriaSeleccionada)?.nombre || "Catálogo");
+
+    contenedorPDF.innerHTML = `
+      <div style="text-align: center; margin-bottom: 18px; border-bottom: 2px solid #d4af37; padding-bottom: 10px;">
+        <h1 style="font-family: 'Great Vibes', cursive; font-size: 38px; margin: 0; color: #111;">Mayra Nails</h1>
+        <p style="margin: 4px 0 0; color: #555; font-size: 14px;">Catálogo • ${tituloCat}</p>
+      </div>
+    `;
+
+    // Clonamos las tarjetas actuales tal cual se ven en la página
+    const gridClon = grid.cloneNode(true);
+    gridClon.style.display = "flex";
+    gridClon.style.flexWrap = "wrap";
+    gridClon.style.gap = "12px";
+
+    // Ajustamos las tarjetas clonadas para que entren bien en la hoja sin cortarse
+    gridClon.querySelectorAll(".col-6").forEach(col => {
+      col.style.width = "31%";
+      col.style.flex = "0 0 31%";
+      col.style.marginBottom = "8px";
+      col.style.pageBreakInside = "avoid";
+    });
+    gridClon.querySelectorAll(".nail-card").forEach(card => {
+      card.style.background = "#ffffff";
+      card.style.color = "#1f171a";
+      card.style.border = "1px solid #e5e7eb";
+      card.style.boxShadow = "none";
+    });
+    gridClon.querySelectorAll("img").forEach(img => {
+      img.setAttribute("crossorigin", "anonymous");
+    });
+
+    contenedorPDF.appendChild(gridClon);
+
+    const opciones = {
+      margin: 8,
+      filename: `Catalogo_Mayra_Nails_${tituloCat.replace(/\s+/g, "_")}.pdf`,
+      image: { type: "jpeg", quality: 0.92 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    };
+
+    await html2pdf().set(opciones).from(contenedorPDF).save();
+  } catch (err) {
+    console.error("Error al generar PDF:", err);
+    alert("Hubo un problema al generar el PDF. Intenta de nuevo.");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = textoOriginal;
+  }
+}
 
     iniciarCatalogo();
   </script>
